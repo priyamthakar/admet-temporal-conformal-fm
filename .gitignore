@@ -1,0 +1,27 @@
+# Python caches and test state
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.tmp
+*.tmp.*
+*.log
+*.err
+
+# Large Hugging Face archive artifacts downloaded via scripts/download_hf_artifacts.py
+outputs/data/molecules.parquet
+outputs/data/ecfp4_2048.npz
+outputs/data/rdkit2d.npz
+outputs/data/splits/
+outputs/embeddings/
+outputs/ft_embeddings/
+outputs/predictions/
+outputs/analysis/conformal_results_per_run.csv
+outputs/analysis/abstention_utility.csv

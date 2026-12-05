@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, software, or curated temporal ADMET archive, please cite it using these metadata."
+type: software
+title: "Model Ranking Stability and Conformal Uncertainty Calibration under Time-Split Evaluation for ADMET Prediction"
+version: "1.0.0"
+date-released: "2026-12-05"
+license: "MIT"
+repository-code: "https://github.com/priyamthakar/admet-temporal-conformal-fm"
+url: "https://huggingface.co/datasets/priyamthakar55/admet-temporal-conformal-fm"
+authors:
+  - family-names: "Thakar"
+    given-names: "Priyam"
+keywords:
+  - admet
+  - chemical foundation models
+  - temporal distribution shift
+  - conformal prediction
+  - adaptive conformal inference
+  - benchmark stability

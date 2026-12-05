@@ -1,0 +1,27 @@
+# Project 2: Pre-Execution Novelty Gate Verification (2026-12-02)
+
+**Status:** PASSED — Exact non-overlapping delta confirmed against all three 2026 competitors flagged in `PROJECT_PLAN.md` and `LICENSE_AND_DATA_CHECKLIST.md`.
+
+---
+
+## 1. Competitor Audit Matrix
+
+| Competitor | Venue & Date | Core Scope | What They Do NOT Cover (Our Exact Delta) |
+|---|---|---|---|
+| **Li et al.** (`10.1021/acs.jctc.5c02081`) — *A Systematic Survey and Benchmark of Deep Learning for Molecular Property Prediction in the Foundation Model Era* | *JCTC* (Apr/May 2026) | Broad survey + taxonomy across 1D–3D molecular representations and foundation models on MoleculeNet / ADME; explicitly identifies **uncertainty-calibrated foundation models under OOD extrapolation** as an open challenge. | No head-to-head **Frozen vs. LoRA vs. Full FT vs. Descriptor-Fusion** stability matrix across matched `Random → Scaffold → Strict Temporal` ChEMBL publication-year cohorts, and no shift-aware conformal recovery. |
+| **Zhao, Hou, Hsieh et al.** (`10.1186/s13321-026-01217-2`) — *Revisiting ADMET prediction reliability under real-world challenges in the foundation model era* | *J. Cheminform.* 18:95 (May 2026) | Benchmarks foundation-model ADMET reliability under data scarcity and OOD shifts; focuses on model ensembling and lightweight diagnostics. | Does not quantify **exact leaderboard inversion** (paired Kendall's $\tau$ / top-1 retention across matched-size `Random → Scaffold → Strict Temporal` single-assay-type ChEMBL 37 splits) or compare **embedding-Mahalanobis weighted conformal** & **Online ACI** against **Tanimoto-Mondrian** conformal recovery. |
+| **Fredsgaard, Andersen, Schmidt** (`arXiv:2611.09373`) — *Calibrated Uncertainty Quantification on TDC ADMET: What Can Be Resolved Across 22 Datasets?* | *arXiv* (Nov 2026) | Evaluates 11 UQ pipelines (MC dropout ensembles, LightGBM, etc.) across the 22 legacy TDC ADMET tasks using nested 5-fold CV and 10 chemical partitions. | Restricted to **legacy TDC-22** (no publication-year temporal drift cohorts, no ChEMBL assay-harmonization filtering, no chemical foundation-model fine-tuning comparison, and no shift-aware / online adaptive conformal recovery). |
+| **Morger et al.** (`10.1038/s41598-022-09309-3`, `PMC9068909`) | *Sci. Rep.* **12**, 7244 (2022) | Showed standard split conformal validity degrades under temporal shift on ChEMBL toxicity endpoints using classical models. | Pre-foundation-model era; diagnosed coverage drop but did not evaluate modern foundation-model fine-tuning recipes or embedding-shift-weighted / online ACI recovery vs. Tanimoto-Mondrian baselines. |
+
+---
+
+## 2. Locked Differentiators for Project 2 (*JCIM* Target — Verified Executed Scope, 2026-12-03)
+
+1. **Assay-Consistent, Matched-Size Shift Ladder (`Random → Bemis–Murcko Scaffold → Strict Publication-Year Temporal`):**
+   - Curated directly from ChEMBL 37 REST API (release `2026-05-01`, CC BY-SA 3.0) with assay `confidence_score >= 8`, strict as-of temporal aggregation and replicate discordance filtering (`y_max - y_min <= 1.0` strictly within each horizon), and stereo-stripped `inchikey14` canonicalization (`isomericSmiles=False`, zero cross-split overlap). Single-measurement-scale filtering eliminates the Landrum & Riniker *JCIM* 2024 mixed `IC50`/`Ki` trap (`LogD`/`LogD7.4` and `PPB`/`Fu` use explicit algebraic harmonization). Nine of 11 ChEMBL endpoints use `≤2021 / 2022–2023 / ≥2024`, while `ABCB1_Pgp` (`≤2019 / 2020–2021 / ≥2022`) and `Caco2_Papp` (`≤2022 / 2023 / ≥2024`) use the pre-specified minimum-support cutoff rule; all 11 endpoints enforce **matched `(n_train, n_cal, n_test)` sample sizes** across `Random`, `Scaffold`, and `Strict Temporal`.
+   - Paired with **Biogen / Fang et al. (*JCIM* 2023)** industrial single-protocol ADME (`ADME_public_set_3521.csv`, CC BY 4.0) for both internal scaffold-shift validation (`12` splits) and zero-overlap external prospective-style transfer (`2` splits: Solubility `n = 2,150`, PPB Human `n = 183` zero overlap vs. ChEMBL `train+cal`, `n = 182` sensitivity verified).
+2. **Full Foundation-Model Adaptation Matrix (7 Model Families × 5 Seeds = `781` Audited Runs / `3,905` Fits):**
+   - Classical GBDTs (`LightGBM`, `CatBoost` on ECFP4 + RDKit 2D), supervised GNN (`Chemprop v2.2.4` `dmpnn` & `dmpnn_rdkit`), and 4 pretrained chemical foundation models (**ChemBERTa-2**, **MoLFormer-XL**, **Uni-Mol2 84M**, **MiniMol**) across **Frozen MLP**, **Frozen + RDKit Descriptor Fusion**, **LoRA Fine-Tuning**, and **Full Fine-Tuning** (`MiniMol` evaluated in frozen regimes only; `Uni-Mol2 84M` LoRA/Full-FT executed on 4/11 complete ChEMBL triplets + Biogen HLM/MDR1 with verified roster invariance).
+3. **Deployment-Stratified Conformal Evaluation on Identical Saved Predictions & Embeddings:**
+   - Separates three operational deployment regimes on a realistic post-train chronological calibration cohort (`2022–2023`): (i) **Pre-deployment inductive** (`Standard Split`, `Tanimoto-Mondrian`, `Inductive Embedding-Mahalanobis`), (ii) **Transductive unlabeled target covariates** (5-fold cross-fitted `Embedding Density-Ratio`), and (iii) **Sequential feedback** (`Document-Batched ACI` by `document_chembl_id` and idealized immediate `Online ACI`).
+   - Evaluated jointly on **90% empirical coverage** (overall, lowest-Tanimoto OOD tertile, and per-endpoint absolute calibration error $|\text{cov}_e - 0.90|$), **finite interval width / Winkler score / unbounded rate**, and **selective-abstention utility** at 50% / 70% / 85% throughput.
