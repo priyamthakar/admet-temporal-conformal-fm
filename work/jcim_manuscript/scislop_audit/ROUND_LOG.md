@@ -1,6 +1,6 @@
 # SciSlop & ReviewCraft Revision Round Log (`ROUND_LOG.md`)
 
-**Date:** 2026-12-05  
+**Date:** 2026-12-06  
 **Project:** `projects/02_admet_temporal_conformal_fm`  
 **Compute Spent:** `$0` GPU (CPU read-only parquet queries and verification checks only; zero edits under `outputs/`)
 
@@ -11,8 +11,8 @@
 | Artifact | Path (Repo-Relative) | Status | SHA-256 / Verification |
 |---|---|---|---|
 | Immutable Baseline Snapshot | `work/jcim_manuscript/scislop_audit/ORIGINAL_JCIM_MANUSCRIPT_DRAFT.md` | `verified` (untouched) | `05ff448c292782e9869991672bea77785d43fce8c8e6498124d49f755da76354` (`77,115` bytes) |
-| Revised Manuscript | `work/jcim_manuscript/JCIM_MANUSCRIPT_DRAFT.md` | `verified` (revised) | `eda5cae845a38806507588137b38cba7c263ab3c7677635be3579b3e40a2cec8` |
-| Supporting Information | `work/jcim_manuscript/SUPPORTING_INFORMATION.md` | `verified` (no edits needed; 0 em dashes, 0 local paths, 0 broken cross-refs) | Verified by `src/14_audit_manuscript_numbers.py` |
+| Revised Manuscript | `work/jcim_manuscript/JCIM_MANUSCRIPT_DRAFT.md` | `verified` (Round 1 + Round 2 final) | Round 2 final: `07081a5eb4d7a95a09802420fa1ef63c10ec0a1d40ae4ac09ce8ba8b5a19a6b9` *(Round 1: `eda5cae845a38806507588137b38cba7c263ab3c7677635be3579b3e40a2cec8`)* |
+| Supporting Information | `work/jcim_manuscript/SUPPORTING_INFORMATION.md` | `verified` (no edits needed; 0 em dashes, 0 local paths, 0 broken cross-refs) | `c02540fee5c828cb18537aa0c25ece6f37b26eb723a3724d90cc2fc8eb8edbf9` *(verified by `src/14_audit_manuscript_numbers.py`)* |
 | Frozen Data / Predictions / SI / Figures | `outputs/data/`, `outputs/embeddings/`, `outputs/ft_embeddings/`, `outputs/predictions/`, `outputs/analysis/`, `outputs/si/`, `outputs/figures/` | `verified` (strictly read-only; 0 files modified) | Visual inspection completed on `fig0`–`fig4` PNGs |
 
 ---
@@ -86,3 +86,17 @@ Per `WRITING_RULES.md` ("Never insert, swap or delete words just to move a numbe
 - **ReviewCraft Meaning Scan (`review_writer.meaning_scan`):** `not run` as a separate CLI tool; manual seam/meaning audit completed against baseline and skeleton (`check_draft.py --skeleton`), confirming zero filler bridge sentences or unsupported claims.
 - **Raster `Scheme 1` PNG (`outputs/figures/fig0_study_design_and_conformal_regimes.png`):** Left immutable per task guard (`AUTHOR-DECISION`).
 - **Scope Disclaimer:** All checks above represent automated numeric verification and model-assisted editorial auditing (`WRITING_RULES.md` §10), not external peer review or scientific validation.
+
+## 6. Round 2 Addendum (Classic Pre-2023 *JCIM* Title & Heading Harmonization)
+
+- **Scope & Changes:** Aligned the manuscript title and section/subsection headings to classic pre-2023 *Journal of Chemical Information and Modeling* conventions (*Model Ranking Stability and Conformal Uncertainty Calibration under Time-Split Evaluation for ADMET Prediction*), with `0` numeric, citation, or data-table modifications and immutable baseline snapshot `ORIGINAL_JCIM_MANUSCRIPT_DRAFT.md` untouched (`05ff448c292782e9869991672bea77785d43fce8c8e6498124d49f755da76354`).
+- **Post-Round-2 SHA-256 Digests (`outputs/REPRODUCIBILITY_DIGEST.json`):**
+  - `work/jcim_manuscript/JCIM_MANUSCRIPT_DRAFT.md`: `07081a5eb4d7a95a09802420fa1ef63c10ec0a1d40ae4ac09ce8ba8b5a19a6b9`
+  - `work/jcim_manuscript/SUPPORTING_INFORMATION.md`: `c02540fee5c828cb18537aa0c25ece6f37b26eb723a3724d90cc2fc8eb8edbf9`
+  - `work/jcim_manuscript/AUDIT_REPORT_MANUSCRIPT_V1.md`: `e4718a930ad60a27e7be163869748902eeaf9af902a2355df3f5348155d16c8e`
+  - `work/jcim_manuscript/AUDIT_RESOLUTION_MATRIX.md`: `e602fb0c885c2391d9a1475f150c9119226a3a48b2f3c8a8e4a6cbe68cd633fd`
+- **Verification Results:**
+  - `python src/14_audit_manuscript_numbers.py`: `exit 0` (`0 failures`)
+  - `check_draft.py`: `0 warnings`, `0 diagnostics`, `0 real blockers` (`59` documented parser artifacts)
+  - `python src/13_update_digest.py --verify`: `Verified 1207 hashed files against REPRODUCIBILITY_DIGEST.json: errors=0`
+- **Public Release Status (`2026-12-06`):** Published GitHub release `v1.0.0` (`priyamthakar/admet-temporal-conformal-fm`, `59/59` standalone digests `errors=0`, `pytest tests/test_release.py` `6 passed, 1 skipped`) and public Hugging Face dataset (`priyamthakar55/admet-temporal-conformal-fm`, `private=False`, `1,976` files). Note: `scislop_audit/ROUND_LOG.md` is intentionally outside the `1,207`-entry root-file manifest so recording post-hoc audit notes does not alter frozen manuscript or `outputs/` hashes.

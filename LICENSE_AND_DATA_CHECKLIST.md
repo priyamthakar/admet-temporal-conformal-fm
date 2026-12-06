@@ -1,6 +1,6 @@
 # Project 2: Novelty Gate & Verified License Checklist
 
-**Status:** **ALL PRE-EXECUTION & LICENSE CHECKS PASSED (Updated 2026-12-03 IST)**
+**Status:** **ALL PRE-EXECUTION & LICENSE CHECKS PASSED (Updated 2026-12-06 IST)**
 
 ---
 
@@ -36,3 +36,9 @@ Full audit documented in [NOVELTY_GATE_2026-12-02.md](./NOVELTY_GATE_2026-12-02.
 | **Uni-Mol2 84M** | `unimol_tools==0.1.6` (`deepmodeling/Uni-Mol`, `84M`) | **MIT** | `frozen_mlp` & `frozen_fusion_lgbm` (`47/47`); `lora` & `full_ft` (`4/11` ChEMBL triplets + Biogen HLM/MDR1 = `29` runs) |
 | **MiniMol** | Hugging Face `graphcore-research/minimol` (`graphium==2.4.7`) | **MIT** | Frozen regimes only (`frozen_mlp`, `frozen_fusion_lgbm`, `47/47` splits × 5 seeds) |
 | **Conformal / ACI Suite** | Native implementation in `src/08_conformal_and_analysis.py` (SciPy / scikit-learn) | **MIT** (project code) | Exact finite-sample split, Tanimoto-Mondrian, Embedding-Mahalanobis, cross-fitted Density-Ratio, Document-Batched & Immediate Online ACI *(MAPIE not required)* |
+
+## 4. Published Public Archive Compliance
+
+- **Public GitHub Repository & Release (`v1.0.0`):** [`priyamthakar/admet-temporal-conformal-fm`](https://github.com/priyamthakar/admet-temporal-conformal-fm/releases/tag/v1.0.0) — published under **MIT** license (`59/59` standalone release SHA-256 digests verified with `verify_release.py` and `pytest tests/test_release.py`).
+- **Public Hugging Face Dataset Archive:** [`priyamthakar55/admet-temporal-conformal-fm`](https://huggingface.co/datasets/priyamthakar55/admet-temporal-conformal-fm) (`private=False`, `1,976` remote files) — contains all `1,207` SHA-256-tracked research artifacts under their respective source-compatible licenses (**MIT** for code/model derivatives, **CC BY-SA 3.0** for ChEMBL 37-derived assay subsets, and **CC BY 4.0** for Biogen / Fang et al. (*JCIM* 2023) external validation splits).
+- **Private Workspace Backup:** `priyamthakar55/jcim-p2-admet-temporal-conformal` (`private=True`) synchronized separately from the clean public release.
